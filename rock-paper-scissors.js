@@ -10,6 +10,7 @@ const resultsDiv = document.querySelector("#results");
 const rockButton = document.querySelector("#rock");
 const paperButton = document.querySelector("#paper");
 const scissorsButton = document.querySelector("#scissors");
+const playAgainButton = document.querySelector("#play-again");
 let playerScore = 0;
 let computerScore = 0;
 
@@ -52,7 +53,13 @@ function checkGameEnd() {
         message = "Computer wins the game!";
     }
 
-    let playAgain = confirm(message + " Play again?");
+    resultsDiv.textContent = message;
+    rockButton.disabled = true;
+    paperButton.disabled = true;
+    scissorsButton.disabled = true;
+    playAgainButton.style.display = "inline-block";
+}
+    /*let playAgain = confirm(message + " Play again?");
 
     if (playAgain) {
         playerScore = 0;
@@ -63,8 +70,8 @@ function checkGameEnd() {
         rockButton.disabled = true;
         paperButton.disabled = true;
         scissorsButton.disabled = true;
-    }
-}
+    }*/
+
 
 rockButton.addEventListener("click", function() {
     const result = playRound("rock", getComputerChoice());
@@ -88,14 +95,14 @@ scissorsButton.addEventListener("click", function() {
     checkGameEnd();
 });
 
-/*while(playerScore < 3 && computerScore < 3) {
-    let playerSelection = getplayerSelection();
-    playRound(playerSelection, getComputerChoice());
-}
-if (playerScore === 3) {
-        console.log("You win the game!");
-    } 
-    else {
-        console.log("Computer wins the game!");
-}*/
+playAgainButton.addEventListener("click", function() {
+    playerScore = 0;
+    computerScore = 0;
+    rockButton.disabled = false;
+    paperButton.disabled = false;
+    scissorsButton.disabled = false;
+    resultsDiv.textContent = "Here we go, choose carefully!";
+    scoreDiv.textContent = "Player Score: " + playerScore + " | Computer Score: " + computerScore;
+    playAgainButton.style.display = "none";
+});
 
